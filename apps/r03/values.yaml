@@ -1,0 +1,15 @@
+# Desired state for r03 — consumed by its Argo CD Application ($values).
+# Base deploy: pins the image built from the service's initial commit and runs the
+# requested replicas. Day-2 Deploys update image.tag to a newer commit SHA.
+replicaCount: 2
+image:
+  repository: ghcr.io/atlas-platform-tcc/r03
+  tag: "e76e5aea36d4c8e249a2d8726385fd89a0f4fbe6"
+ingress:
+  enabled: true
+  host: r03.127.0.0.1.nip.io
+database:
+  enabled: true
+env:
+  - name: DB_TYPE
+    value: "postgres"
